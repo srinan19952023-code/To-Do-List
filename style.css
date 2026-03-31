@@ -1,0 +1,148 @@
+body{
+background: #6a3093; /* fallback for old browsers */
+  background: -webkit-linear-gradient(to right, #a044ff, #6a3093); 
+  background: linear-gradient(to right, #a044ff, #6a3093);min-height: 100vh;
+}
+.todo-container{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.to-do-card
+{
+
+    width: 300px;
+    height: fit-content;
+    background-color: rgb(255, 255, 255);    
+    border-radius: 10px;
+    padding: 50px;
+    
+}
+
+#text{
+
+    background-color: rgb(232, 232, 232);
+    border: none;
+    border-radius: 20px;
+    padding: 10px;
+}
+
+#btn{
+    background-color: rgb(255, 106, 0);
+    color: white;
+    border: none;
+    border-radius: 20px;
+        padding: 10px 30px;
+          cursor: pointer;
+
+
+}
+#heading{
+    font-family: poppins;
+   font-size: 18px;
+    color: blue;
+    margin: 0%;
+}
+
+#count{
+    color: gray;
+}
+
+
+.side-section h1{
+    color: white;
+    font-size: 80px;
+    font-family: poppins;
+    margin: 0%;
+    line-height: 1.1;
+
+}
+
+.side-section h1:first-child {
+  margin-bottom: 5px;
+}
+
+.side-section h1:last-child {
+  margin-top: 0;
+ 
+}
+
+.side-section p{
+    margin: 0%;
+    color: white;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+.delete-btn{
+
+    border: none;
+    margin-left: 30px;
+     border-radius: 6px;
+    cursor: pointer;
+  transition: 0.3s;
+
+    
+}
+.completed{
+    text-decoration: line-through;
+      transition: 0.4s;
+    color: gray;
+   
+}
+
+
+li{
+     display: flex;
+  justify-content: space-between;
+  align-items: center;
+    padding: 8px;
+    background-color: rgb(245, 245, 245);
+    border-radius: 10px;
+    margin: 10px 0px;
+}
+
+
+@media (max-width: 768px) {
+
+  .todo-container {
+    flex-direction: column;
+    height: auto;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .to-do-card {
+    width: 100%;
+    max-width: 350px;
+    padding: 25px;
+  }
+
+  .side-section {
+    text-align: center;
+  }
+
+  .side-section h1 {
+    font-size: 40px;
+  }
+
+  .side-section p {
+    font-size: 16px;
+  }
+
+  #text {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  #btn {
+    width: 100%;
+  }
+
+  li {
+    margin: 8px 0;
+  }
+}

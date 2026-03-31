@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="todo-container">
+        <div class="to-do-card">
+            <h1 id="heading">To-Do List</h1> 
+            <p id="count">Total tasks: 0</p>
+
+            <input type="text"  id="text" placeholder="Add your task">
+            <button id="btn">ADD</button> 
+            <ul id="list"></ul>   
+        </div>
+    
+
+    <div class="side-section">
+<h1> Build</h1>
+   
+    <h1>To-Do List</h1> 
+
+<p>with javascript <br></p>
+
+
+    </div>
+</div>
+
+<script>
+ let text=document.querySelector("#text");
+ let btn=document.querySelector("#btn");
+ let list=document.querySelector("#list");
+ let count=document.querySelector("#count");
+ 
+
+function updateCount(){
+
+ 
+count.innerText = "Total tasks: " + list.children.length;
+
+if(list.children.length === 0){
+    count.innerText="No tasks 🎉";
+}
+else{
+    count.innerText="Total tasks: " + list.children.length;
+}
+}
+
+ function addItem(){
+
+   if(text.value.trim()===""){   //If input is empty, do not add this into list
+        return;
+    }
+
+    // ✅ FIRST create li
+
+    let newli=document.createElement("li");
+    // ✅ THEN create checkbox
+
+   let checkbox=document.createElement("input");
+    checkbox.type="checkbox";
+
+   checkbox.addEventListener("change" , function(){
+   if(checkbox.checked){
+            span.classList.add("completed");
+        } else {
+            span.classList.remove("completed");
+        }
+
+   });
+    // ✅ task text
+     let span=document.createElement("span");
+ span.innerText=text.value;
+
+     // ✅ delete button
+
+
+    let button=document.createElement("button");
+    button.innerText="❌";
+    button.classList.add("delete-btn");
+
+
+    button.addEventListener("click", function(event){
+      event.stopPropagation();
+      newli.remove();
+            updateCount();
+    });
+
+
+    // ✅ append everything
+
+ newli.appendChild(checkbox);
+  newli.appendChild(span);
+      newli.appendChild(button);
+
+    list.appendChild(newli);
+            updateCount();
+                text.value ="";
+
+}
+btn.addEventListener("click", addItem);
+
+text.addEventListener("keydown" ,function(event)
+{
+if(event.key === "Enter")
+{
+    addItem();
+}
+});
+
+
+
+</script>
+</body>
+
+</html>
